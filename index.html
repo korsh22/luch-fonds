@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Фонды — Луч</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EBE8DF;
+    --surface: #FFFFFF;
+    --surface-2: #F5F3EC;
+    --text: #23241F;
+    --text-muted: #6C6F62;
+    --border: #D9D5C8;
+    --teal: #1F6F5C;
+    --teal-soft: #DCEAE5;
+    --amber: #B9711F;
+    --amber-soft: #F3E4D0;
+    --rose: #AD4A3A;
+    --rose-soft: #F3DEDA;
+    --focus: #1F6F5C;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B1C18;
+      --surface: #242620;
+      --surface-2: #2B2D26;
+      --text: #ECE9E0;
+      --text-muted: #9B9C8E;
+      --border: #3A3C33;
+      --teal: #52A88F;
+      --teal-soft: #223730;
+      --amber: #D99A4E;
+      --amber-soft: #3A2E1C;
+      --rose: #D9776A;
+      --rose-soft: #3A2521;
+      --focus: #52A88F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #1B1C18;
+    --surface: #242620;
+    --surface-2: #2B2D26;
+    --text: #ECE9E0;
+    --text-muted: #9B9C8E;
+    --border: #3A3C33;
+    --teal: #52A88F;
+    --teal-soft: #223730;
+    --amber: #D99A4E;
+    --amber-soft: #3A2E1C;
+    --rose: #D9776A;
+    --rose-soft: #3A2521;
+    --focus: #52A88F;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 80px;
+  }
+  .wrap{ max-width: 980px; margin: 0 auto; }
+
+  header.top{ margin-bottom: 28px; }
+  header.top .eyebrow{ color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
+  header.top h1{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.15;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header.top p.sub{ color: var(--text-muted); margin: 0; font-size: 14.5px; max-width: 56ch; }
+
+  .hero{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin: 22px 0 30px;
+  }
+  .hero .num{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 58px);
+    line-height: 1;
+    color: var(--teal);
+  }
+  .hero .num-label{ color: var(--text-muted); font-size: 14px; margin-top: 8px; }
+  .hero .breakdown{ display:flex; gap: 22px; flex-wrap: wrap; }
+  .hero .bd-item{ text-align: right; }
+  .hero .bd-item .v{ font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hero .bd-item .l{ color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+
+  section{ margin-bottom: 34px; }
+  section h2{
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  section .hint{ color: var(--text-muted); font-size: 13px; margin: -8px 0 14px; max-width: 62ch; }
+
+  .cards{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card .name{ font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .card .free{ font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .card .free.neg{ color: var(--rose); }
+  .card .bar{ height: 6px; border-radius: 4px; background: var(--surface-2); margin: 12px 0 10px; overflow: hidden; }
+  .card .bar > span{ display:block; height: 100%; background: var(--amber); border-radius: 4px; }
+  .card .rows{ font-size: 12.5px; color: var(--text-muted); display: flex; justify-content: space-between; }
+  .card .rows b{ color: var(--text); font-weight: 600; }
+
+  table{ width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .wide-scroll-wrap{ overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  th, td{ padding: 10px 12px; text-align: right; font-size: 13.5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th:first-child, td:first-child{ text-align: left; }
+  thead th{ color: var(--text-muted); font-weight: 500; font-size: 12.5px; background: var(--surface-2); }
+  tbody tr:last-child td{ border-bottom: none; }
+  tfoot td{ font-weight: 700; background: var(--surface-2); border-top: 2px solid var(--border); border-bottom: none; }
+  td.name-cell{ font-weight: 500; }
+  td input[type="number"], td input[type="text"]{
+    width: 100%;
+    min-width: 90px;
+    text-align: right;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 6px;
+    border-radius: 6px;
+  }
+  td input[type="text"]{ text-align: left; min-width: 140px; }
+  td input:hover{ border-color: var(--border); }
+  td input:focus{ outline: none; border-color: var(--focus); background: var(--surface-2); }
+  select{
+    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 6px;
+  }
+  .muted-cell{ color: var(--text-muted); }
+  .rowbtn{
+    border: none; background: transparent; color: var(--text-muted); cursor: pointer;
+    font-size: 15px; line-height: 1; padding: 4px 8px; border-radius: 6px;
+  }
+  .rowbtn:hover{ background: var(--rose-soft); color: var(--rose); }
+  .table-actions{ display:flex; justify-content: space-between; align-items:center; margin-top: 10px; }
+
+  .btn{
+    font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    border-radius: 8px; padding: 9px 16px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+  }
+  .btn:hover{ border-color: var(--teal); color: var(--teal); }
+  .btn.primary{ background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn.primary:hover{ opacity: .92; color:#fff; }
+  .btn.ghost{ border-color: transparent; background: transparent; }
+
+  .chart-card{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 14px; }
+  .bar-row{ margin-bottom: 18px; }
+  .bar-row:last-child{ margin-bottom: 4px; }
+  .bar-label{ font-size: 13px; color: var(--text-muted); margin-bottom: 7px; line-height: 1.35; }
+  .bar-line{ display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .bar-track{ flex: 1 1 auto; min-width: 0; height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .bar-fill{ height: 100%; border-radius: 4px; }
+  .bar-val{ flex: 0 0 96px; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .legend{ display:flex; gap: 18px; font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:10px; height:10px; border-radius: 2px; display:inline-block; }
+
+  .status-bar{
+    position: fixed; right: 20px; bottom: 20px;
+    font-size: 12.5px; color: var(--text-muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 20px;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none;
+  }
+  .status-bar.show{ opacity: 1; transform: translateY(0); }
+  .status-bar.err{ color: var(--rose); border-color: var(--rose); }
+
+  /* ---- TABS ---- */
+  .tab-nav{
+    display: flex; gap: 4px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .tab-btn{
+    font: inherit; font-size: 14px; font-weight: 600;
+    background: transparent; border: none; cursor: pointer;
+    color: var(--text-muted);
+    padding: 10px 18px 12px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    border-radius: 4px 4px 0 0;
+    transition: color .15s, border-color .15s;
+  }
+  .tab-btn:hover{ color: var(--text); }
+  .tab-btn.active{ color: var(--teal); border-bottom-color: var(--teal); }
+
+  @media (max-width: 640px){
+    .hero{ flex-direction: column; align-items: flex-start; }
+    .hero .breakdown{ gap: 16px; }
+
+    body{ padding: 20px 12px 70px; }
+    section h2{ font-size: 17px; }
+    .hint{ font-size: 12.5px; }
+
+    /* wide data tables become one card per row — no sideways scrolling */
+    .wide-scroll-wrap{ overflow-x: visible; }
+    .wide-scroll-wrap table{ border: none; background: transparent; }
+    .wide-scroll-wrap thead{
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .wide-scroll-wrap tbody, .wide-scroll-wrap tfoot{ display: block; }
+    .wide-scroll-wrap tr{
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    .wide-scroll-wrap tfoot tr{ background: var(--surface-2); }
+    .wide-scroll-wrap td{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      white-space: normal;
+      text-align: right;
+    }
+    .wide-scroll-wrap td:last-child{ border-bottom: none; }
+    .wide-scroll-wrap td::before{
+      content: attr(data-label);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      flex: 0 0 auto;
+      text-align: left;
+    }
+    .wide-scroll-wrap td.name-cell{
+      display: block;
+      font-weight: 600;
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 2px;
+    }
+    .wide-scroll-wrap td.name-cell::before{ content: none; }
+    .wide-scroll-wrap td.name-cell input[type="text"]{ text-align: left; width: 100%; }
+    .wide-scroll-wrap td input, .wide-scroll-wrap td select{ flex: 1 1 auto; min-width: 0; }
+    .wide-scroll-wrap td[data-label=""]{ justify-content: flex-end; }
+  }
+
+  td.fund-cell{ color: var(--text-muted); }
+  .updated{ color: var(--text-muted); font-size: 12.5px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Скалодром «Луч»</div>
+    <h1>Фонды</h1>
+    <p class="sub">Сколько поступило в каждый фонд, на что потрачено и сколько свободно сейчас.</p>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="num">818 780 ₽</div>
+      <div class="num-label">свободно сейчас во всех трёх фондах</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Фонды сейчас</h2>
+    <div class="cards">
+    <div class="card">
+      <div class="name">Фонд зацепов</div>
+      <div class="free">145 122 ₽</div>
+      <div class="bar"><span style="width:59.2%"></span></div>
+      <div class="rows"><span>поступило <b>355 750</b></span><span>потрачено <b>210 628</b></span></div>
+    </div>
+    <div class="card">
+      <div class="name">Фонд перестройки стенда/фанеры</div>
+      <div class="free">463 815 ₽</div>
+      <div class="bar"><span style="width:34.8%"></span></div>
+      <div class="rows"><span>поступило <b>711 500</b></span><span>потрачено <b>247 685</b></span></div>
+    </div>
+    <div class="card">
+      <div class="name">Прочее (усмотрение правления)</div>
+      <div class="free">209 842 ₽</div>
+      <div class="bar"><span style="width:41.0%"></span></div>
+      <div class="rows"><span>поступило <b>355 750</b></span><span>потрачено <b>145 908</b></span></div>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Поступления по месяцам</h2>
+    <div class="wide-scroll-wrap">
+      <table>
+        <thead><tr><th>Месяц</th><th>Зацепы</th><th>Перестройка</th><th>Прочее</th><th>Всего</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="name-cell">Август 2026</td>
+          <td data-label="Зацепы">42 038</td>
+          <td data-label="Перестройка">84 075</td>
+          <td data-label="Прочее">42 038</td>
+          <td data-label="Всего">168 150</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Сентябрь 2026</td>
+          <td data-label="Зацепы">184 735</td>
+          <td data-label="Перестройка">369 470</td>
+          <td data-label="Прочее">184 735</td>
+          <td data-label="Всего">738 939</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Октябрь 2026</td>
+          <td data-label="Зацепы">42 053</td>
+          <td data-label="Перестройка">84 106</td>
+          <td data-label="Прочее">42 053</td>
+          <td data-label="Всего">168 211</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Ноябрь 2026</td>
+          <td data-label="Зацепы">86 925</td>
+          <td data-label="Перестройка">173 850</td>
+          <td data-label="Прочее">86 925</td>
+          <td data-label="Всего">347 700</td>
+        </tr>
+        </tbody>
+        <tfoot><tr>
+          <td class="name-cell">Итого</td>
+          <td data-label="Зацепы">355 750</td>
+          <td data-label="Перестройка">711 500</td>
+          <td data-label="Прочее">355 750</td>
+          <td data-label="Всего">1 423 001</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Расходы</h2>
+    <div class="wide-scroll-wrap">
+      <table>
+        <thead><tr><th>Статья</th><th>Дата</th><th>Фонд</th><th>Сумма</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="name-cell">Выплата Павлу</td>
+          <td data-label="Дата">06.12</td>
+          <td data-label="Фонд" class="fund-cell">Фонд перестройки стенда/фанеры</td>
+          <td data-label="Сумма">20 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Выплата Андрею</td>
+          <td data-label="Дата">06.12</td>
+          <td data-label="Фонд" class="fund-cell">Фонд перестройки стенда/фанеры</td>
+          <td data-label="Сумма">30 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Зацепки от Шуневича</td>
+          <td data-label="Дата">02.12</td>
+          <td data-label="Фонд" class="fund-cell">Фонд зацепов</td>
+          <td data-label="Сумма">88 400</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Ремонт скальников</td>
+          <td data-label="Дата">28.11</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">27 200</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Вывод на перестройку</td>
+          <td data-label="Дата">28.11</td>
+          <td data-label="Фонд" class="fund-cell">Фонд перестройки стенда/фанеры</td>
+          <td data-label="Сумма">175 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Зацепки</td>
+          <td data-label="Дата">28.11</td>
+          <td data-label="Фонд" class="fund-cell">Фонд зацепов</td>
+          <td data-label="Сумма">50 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Выплата Павлу за идею</td>
+          <td data-label="Дата">28.11</td>
+          <td data-label="Фонд" class="fund-cell">Фонд перестройки стенда/фанеры</td>
+          <td data-label="Сумма">3 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Петрович</td>
+          <td data-label="Дата">28.11</td>
+          <td data-label="Фонд" class="fund-cell">Фонд перестройки стенда/фанеры</td>
+          <td data-label="Сумма">19 685</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Обслуживание АТОЛ на год</td>
+          <td data-label="Дата">28.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">11 520</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Футболки сотрудникам (трейлхед)</td>
+          <td data-label="Дата">28.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">16 650</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Замена фильтра</td>
+          <td data-label="Дата">28.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">6 424</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Новые огнетушители</td>
+          <td data-label="Дата">28.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">5 303</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Пылесос</td>
+          <td data-label="Дата">16.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">26 911</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Зацепки</td>
+          <td data-label="Дата">16.10</td>
+          <td data-label="Фонд" class="fund-cell">Фонд зацепов</td>
+          <td data-label="Сумма">30 000</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Чайник</td>
+          <td data-label="Дата">11.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">3 600</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Тележка мусорная</td>
+          <td data-label="Дата">05.10</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">9 900</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Детские зацепы</td>
+          <td data-label="Дата">16.09</td>
+          <td data-label="Фонд" class="fund-cell">Фонд зацепов</td>
+          <td data-label="Сумма">42 228</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Биты, саморезы, шуруповёрт</td>
+          <td data-label="Дата">16.09</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">25 400</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Возврат Коле за шуруповёрт</td>
+          <td data-label="Дата">16.09</td>
+          <td data-label="Фонд" class="fund-cell">Прочее (усмотрение правления)</td>
+          <td data-label="Сумма">13 000</td>
+        </tr>
+        </tbody>
+        <tfoot><tr>
+          <td class="name-cell">Всего потрачено</td>
+          <td data-label=""></td><td data-label=""></td>
+          <td data-label="Сумма">604 221</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <div class="updated">Обновлено 08.12.2026</div>
+</div>
+</body>
+</html>
